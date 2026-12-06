@@ -253,7 +253,12 @@ int main(int argc, char** argv) {
 		for (int e = 0; e < edits && !text.empty(); ++e) {
 			switch (rng() % 4) {
 				case 0: text[rng() % text.size()] = junk[rng() % (sizeof junk - 1)]; break;
-				case 1: text.insert(rng() % text.size(), 1, junk[rng() % (sizeof junk - 1)]); break;
+				case 1: {
+					const auto at = rng() % text.size();
+					const auto ch = junk[rng() % (sizeof junk - 1)];
+					text.insert(at, 1, ch);
+					break;
+				}
 				case 2: text[rng() % text.size()] = static_cast<char>(rng()); break;
 				default: text.resize(text.size() - 1); break;
 			}
